@@ -11,12 +11,14 @@ namespace movieArchieve.Entities
         [Required]
         public string title { get; set; }
         public string? overview { get; set; }
-        public DateTime? releaseDate { get; set; }
+        public DateTime releaseDate { get; set; }
         public int? runtimeMinutes { get; set; }
         public double? rating { get; set; }
         public int? directorID { get; set; }
         public int? languageID { get; set; }
-        
+        public string? trailerUrl { get; set; }
+        public string? posterUrl { get; set; }
+
         [ForeignKey("directorID")]
         public Director? Director { get; set; }
                 

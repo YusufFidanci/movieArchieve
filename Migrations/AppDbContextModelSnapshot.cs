@@ -40,6 +40,68 @@ namespace movieArchieve.Migrations
                     b.HasKey("actorID");
 
                     b.ToTable("actor");
+
+                    b.HasData(
+                        new
+                        {
+                            actorID = 1,
+                            age = 49,
+                            fullName = "Leonardo DiCaprio"
+                        },
+                        new
+                        {
+                            actorID = 2,
+                            age = 53,
+                            fullName = "Matt Damon"
+                        },
+                        new
+                        {
+                            actorID = 3,
+                            age = 48,
+                            fullName = "Kate Winslet"
+                        },
+                        new
+                        {
+                            actorID = 4,
+                            age = 72,
+                            fullName = "Liam Neeson"
+                        },
+                        new
+                        {
+                            actorID = 5,
+                            age = 30,
+                            fullName = "Ivana Baquero"
+                        },
+                        new
+                        {
+                            actorID = 6,
+                            age = 60,
+                            fullName = "Brad Pitt"
+                        },
+                        new
+                        {
+                            actorID = 7,
+                            age = 54,
+                            fullName = "Edward Norton"
+                        },
+                        new
+                        {
+                            actorID = 8,
+                            age = 29,
+                            fullName = "Timothée Chalamet"
+                        },
+                        new
+                        {
+                            actorID = 9,
+                            age = 27,
+                            fullName = "Sophia Lillis"
+                        },
+                        new
+                        {
+                            actorID = 10,
+                            age = 43,
+                            fullName = "Elijah Wood"
+                        });
                 });
 
             modelBuilder.Entity("movieArchieve.Entities.Director", b =>
@@ -63,6 +125,78 @@ namespace movieArchieve.Migrations
                     b.HasKey("directorID");
 
                     b.ToTable("director");
+
+                    b.HasData(
+                        new
+                        {
+                            directorID = 1,
+                            age = 54,
+                            fullName = "Christopher Nolan",
+                            rating = 9.1999999999999993
+                        },
+                        new
+                        {
+                            directorID = 2,
+                            age = 81,
+                            fullName = "Martin Scorsese",
+                            rating = 9.0
+                        },
+                        new
+                        {
+                            directorID = 3,
+                            age = 61,
+                            fullName = "Quentin Tarantino",
+                            rating = 8.9000000000000004
+                        },
+                        new
+                        {
+                            directorID = 4,
+                            age = 77,
+                            fullName = "Steven Spielberg",
+                            rating = 9.0999999999999996
+                        },
+                        new
+                        {
+                            directorID = 5,
+                            age = 69,
+                            fullName = "James Cameron",
+                            rating = 8.6999999999999993
+                        },
+                        new
+                        {
+                            directorID = 6,
+                            age = 86,
+                            fullName = "Ridley Scott",
+                            rating = 8.5
+                        },
+                        new
+                        {
+                            directorID = 7,
+                            age = 62,
+                            fullName = "David Fincher",
+                            rating = 8.8000000000000007
+                        },
+                        new
+                        {
+                            directorID = 8,
+                            age = 56,
+                            fullName = "Denis Villeneuve",
+                            rating = 8.9000000000000004
+                        },
+                        new
+                        {
+                            directorID = 9,
+                            age = 60,
+                            fullName = "Guillermo del Toro",
+                            rating = 8.5999999999999996
+                        },
+                        new
+                        {
+                            directorID = 10,
+                            age = 63,
+                            fullName = "Peter Jackson",
+                            rating = 8.8000000000000007
+                        });
                 });
 
             modelBuilder.Entity("movieArchieve.Entities.Genre", b =>
@@ -83,6 +217,68 @@ namespace movieArchieve.Migrations
                     b.HasKey("genreID");
 
                     b.ToTable("genre");
+
+                    b.HasData(
+                        new
+                        {
+                            genreID = 1,
+                            genreName = "Action",
+                            movieGenresID = 0
+                        },
+                        new
+                        {
+                            genreID = 2,
+                            genreName = "Drama",
+                            movieGenresID = 0
+                        },
+                        new
+                        {
+                            genreID = 3,
+                            genreName = "Sci-Fi",
+                            movieGenresID = 0
+                        },
+                        new
+                        {
+                            genreID = 4,
+                            genreName = "Thriller",
+                            movieGenresID = 0
+                        },
+                        new
+                        {
+                            genreID = 5,
+                            genreName = "Fantasy",
+                            movieGenresID = 0
+                        },
+                        new
+                        {
+                            genreID = 6,
+                            genreName = "Crime",
+                            movieGenresID = 0
+                        },
+                        new
+                        {
+                            genreID = 7,
+                            genreName = "Romance",
+                            movieGenresID = 0
+                        },
+                        new
+                        {
+                            genreID = 8,
+                            genreName = "War",
+                            movieGenresID = 0
+                        },
+                        new
+                        {
+                            genreID = 9,
+                            genreName = "Horror",
+                            movieGenresID = 0
+                        },
+                        new
+                        {
+                            genreID = 10,
+                            genreName = "Adventure",
+                            movieGenresID = 0
+                        });
                 });
 
             modelBuilder.Entity("movieArchieve.Entities.Movie", b =>
@@ -102,10 +298,13 @@ namespace movieArchieve.Migrations
                     b.Property<string>("overview")
                         .HasColumnType("longtext");
 
+                    b.Property<string>("posterUrl")
+                        .HasColumnType("longtext");
+
                     b.Property<double?>("rating")
                         .HasColumnType("double");
 
-                    b.Property<DateTime?>("releaseDate")
+                    b.Property<DateTime>("releaseDate")
                         .HasColumnType("datetime(6)");
 
                     b.Property<int?>("runtimeMinutes")
@@ -115,6 +314,9 @@ namespace movieArchieve.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<string>("trailerUrl")
+                        .HasColumnType("longtext");
+
                     b.HasKey("movieID");
 
                     b.HasIndex("directorID");
@@ -122,6 +324,118 @@ namespace movieArchieve.Migrations
                     b.HasIndex("languageID");
 
                     b.ToTable("movie");
+
+                    b.HasData(
+                        new
+                        {
+                            movieID = 1,
+                            directorID = 1,
+                            languageID = 1,
+                            overview = "A thief enters dreams to steal secrets.",
+                            rating = 8.8000000000000007,
+                            releaseDate = new DateTime(2010, 7, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            runtimeMinutes = 148,
+                            title = "Inception"
+                        },
+                        new
+                        {
+                            movieID = 2,
+                            directorID = 2,
+                            languageID = 1,
+                            overview = "An undercover cop infiltrates the mob.",
+                            rating = 8.5,
+                            releaseDate = new DateTime(2006, 10, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            runtimeMinutes = 151,
+                            title = "The Departed"
+                        },
+                        new
+                        {
+                            movieID = 3,
+                            directorID = 3,
+                            languageID = 1,
+                            overview = "Interconnected stories of crime in LA.",
+                            rating = 8.9000000000000004,
+                            releaseDate = new DateTime(1994, 10, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            runtimeMinutes = 154,
+                            title = "Pulp Fiction"
+                        },
+                        new
+                        {
+                            movieID = 4,
+                            directorID = 4,
+                            languageID = 1,
+                            overview = "A businessman saves Jewish lives in WWII.",
+                            rating = 9.0,
+                            releaseDate = new DateTime(1993, 12, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            runtimeMinutes = 195,
+                            title = "Schindlers List"
+                        },
+                        new
+                        {
+                            movieID = 5,
+                            directorID = 5,
+                            languageID = 1,
+                            overview = "A love story aboard the doomed ship.",
+                            rating = 7.9000000000000004,
+                            releaseDate = new DateTime(1997, 12, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            runtimeMinutes = 194,
+                            title = "Titanic"
+                        },
+                        new
+                        {
+                            movieID = 6,
+                            directorID = 6,
+                            languageID = 1,
+                            overview = "A Roman general seeks revenge.",
+                            rating = 8.5,
+                            releaseDate = new DateTime(2000, 5, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            runtimeMinutes = 155,
+                            title = "Gladiator"
+                        },
+                        new
+                        {
+                            movieID = 7,
+                            directorID = 7,
+                            languageID = 1,
+                            overview = "An insomniac forms an underground fight club.",
+                            rating = 8.8000000000000007,
+                            releaseDate = new DateTime(1999, 10, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            runtimeMinutes = 139,
+                            title = "Fight Club"
+                        },
+                        new
+                        {
+                            movieID = 8,
+                            directorID = 8,
+                            languageID = 1,
+                            overview = "A noble family controls a desert planet.",
+                            rating = 8.0,
+                            releaseDate = new DateTime(2021, 10, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            runtimeMinutes = 155,
+                            title = "Dune"
+                        },
+                        new
+                        {
+                            movieID = 9,
+                            directorID = 9,
+                            languageID = 4,
+                            overview = "A girl escapes into a fantasy world.",
+                            rating = 8.1999999999999993,
+                            releaseDate = new DateTime(2006, 10, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            runtimeMinutes = 118,
+                            title = "Pans Labyrinth"
+                        },
+                        new
+                        {
+                            movieID = 10,
+                            directorID = 10,
+                            languageID = 1,
+                            overview = "A hobbit carries a ring to be destroyed.",
+                            rating = 8.8000000000000007,
+                            releaseDate = new DateTime(2001, 12, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            runtimeMinutes = 178,
+                            title = "The Lord of the Rings"
+                        });
                 });
 
             modelBuilder.Entity("movieArchieve.Entities.MovieActor", b =>
@@ -140,6 +454,68 @@ namespace movieArchieve.Migrations
                     b.HasIndex("actorID");
 
                     b.ToTable("movieActor");
+
+                    b.HasData(
+                        new
+                        {
+                            movieID = 1,
+                            actorID = 1,
+                            charName = "Dom Cobb"
+                        },
+                        new
+                        {
+                            movieID = 2,
+                            actorID = 2,
+                            charName = "Billy Costigan"
+                        },
+                        new
+                        {
+                            movieID = 3,
+                            actorID = 6,
+                            charName = "Vincent Vega"
+                        },
+                        new
+                        {
+                            movieID = 4,
+                            actorID = 4,
+                            charName = "Oskar Schindler"
+                        },
+                        new
+                        {
+                            movieID = 5,
+                            actorID = 3,
+                            charName = "Rose DeWitt"
+                        },
+                        new
+                        {
+                            movieID = 6,
+                            actorID = 2,
+                            charName = "Maximus"
+                        },
+                        new
+                        {
+                            movieID = 7,
+                            actorID = 6,
+                            charName = "Tyler Durden"
+                        },
+                        new
+                        {
+                            movieID = 8,
+                            actorID = 1,
+                            charName = "Paul Atreides"
+                        },
+                        new
+                        {
+                            movieID = 9,
+                            actorID = 5,
+                            charName = "Ofelia"
+                        },
+                        new
+                        {
+                            movieID = 10,
+                            actorID = 4,
+                            charName = "Frodo Baggins"
+                        });
                 });
 
             modelBuilder.Entity("movieArchieve.Entities.MovieGenre", b =>
@@ -163,6 +539,63 @@ namespace movieArchieve.Migrations
                     b.HasIndex("Movie");
 
                     b.ToTable("movieGenre");
+
+                    b.HasData(
+                        new
+                        {
+                            movieID = 1,
+                            genreID = 3
+                        },
+                        new
+                        {
+                            movieID = 1,
+                            genreID = 4
+                        },
+                        new
+                        {
+                            movieID = 2,
+                            genreID = 6
+                        },
+                        new
+                        {
+                            movieID = 3,
+                            genreID = 6
+                        },
+                        new
+                        {
+                            movieID = 4,
+                            genreID = 8
+                        },
+                        new
+                        {
+                            movieID = 5,
+                            genreID = 7
+                        },
+                        new
+                        {
+                            movieID = 6,
+                            genreID = 1
+                        },
+                        new
+                        {
+                            movieID = 7,
+                            genreID = 2
+                        },
+                        new
+                        {
+                            movieID = 8,
+                            genreID = 3
+                        },
+                        new
+                        {
+                            movieID = 9,
+                            genreID = 5
+                        },
+                        new
+                        {
+                            movieID = 10,
+                            genreID = 10
+                        });
                 });
 
             modelBuilder.Entity("movieArchieve.Entities.MovieLang", b =>
@@ -180,6 +613,58 @@ namespace movieArchieve.Migrations
                     b.HasKey("languageID");
 
                     b.ToTable("movieLang");
+
+                    b.HasData(
+                        new
+                        {
+                            languageID = 1,
+                            langName = "English"
+                        },
+                        new
+                        {
+                            languageID = 2,
+                            langName = "French"
+                        },
+                        new
+                        {
+                            languageID = 3,
+                            langName = "Spanish"
+                        },
+                        new
+                        {
+                            languageID = 4,
+                            langName = "German"
+                        },
+                        new
+                        {
+                            languageID = 5,
+                            langName = "Italian"
+                        },
+                        new
+                        {
+                            languageID = 6,
+                            langName = "Japanese"
+                        },
+                        new
+                        {
+                            languageID = 7,
+                            langName = "Korean"
+                        },
+                        new
+                        {
+                            languageID = 8,
+                            langName = "Portuguese"
+                        },
+                        new
+                        {
+                            languageID = 9,
+                            langName = "Turkish"
+                        },
+                        new
+                        {
+                            languageID = 10,
+                            langName = "Arabic"
+                        });
                 });
 
             modelBuilder.Entity("movieArchieve.Entities.Rating", b =>
@@ -209,6 +694,88 @@ namespace movieArchieve.Migrations
                     b.HasIndex("userID");
 
                     b.ToTable("rating");
+
+                    b.HasData(
+                        new
+                        {
+                            ratingID = 1,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 1,
+                            score = 9.0,
+                            userID = 1
+                        },
+                        new
+                        {
+                            ratingID = 2,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 2,
+                            score = 8.0,
+                            userID = 2
+                        },
+                        new
+                        {
+                            ratingID = 3,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 3,
+                            score = 10.0,
+                            userID = 3
+                        },
+                        new
+                        {
+                            ratingID = 4,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 4,
+                            score = 9.0,
+                            userID = 4
+                        },
+                        new
+                        {
+                            ratingID = 5,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 5,
+                            score = 8.0,
+                            userID = 5
+                        },
+                        new
+                        {
+                            ratingID = 6,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 6,
+                            score = 9.0,
+                            userID = 6
+                        },
+                        new
+                        {
+                            ratingID = 7,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 7,
+                            score = 10.0,
+                            userID = 7
+                        },
+                        new
+                        {
+                            ratingID = 8,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 8,
+                            score = 8.0,
+                            userID = 8
+                        },
+                        new
+                        {
+                            ratingID = 9,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 9,
+                            score = 9.0,
+                            userID = 9
+                        },
+                        new
+                        {
+                            ratingID = 10,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 10,
+                            score = 10.0,
+                            userID = 10
+                        });
                 });
 
             modelBuilder.Entity("movieArchieve.Entities.Review", b =>
@@ -242,6 +809,98 @@ namespace movieArchieve.Migrations
                     b.HasIndex("userID");
 
                     b.ToTable("review");
+
+                    b.HasData(
+                        new
+                        {
+                            reviewID = 1,
+                            content = "Absolutely mind-blowing film!",
+                            createdAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 1,
+                            updatedAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            userID = 1
+                        },
+                        new
+                        {
+                            reviewID = 2,
+                            content = "A masterpiece of storytelling.",
+                            createdAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 2,
+                            updatedAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            userID = 2
+                        },
+                        new
+                        {
+                            reviewID = 3,
+                            content = "Changed the way I see cinema.",
+                            createdAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 3,
+                            updatedAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            userID = 3
+                        },
+                        new
+                        {
+                            reviewID = 4,
+                            content = "Deeply emotional and powerful.",
+                            createdAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 4,
+                            updatedAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            userID = 4
+                        },
+                        new
+                        {
+                            reviewID = 5,
+                            content = "A timeless love story.",
+                            createdAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 5,
+                            updatedAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            userID = 5
+                        },
+                        new
+                        {
+                            reviewID = 6,
+                            content = "Epic action from start to finish.",
+                            createdAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 6,
+                            updatedAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            userID = 6
+                        },
+                        new
+                        {
+                            reviewID = 7,
+                            content = "Dark, twisted, and brilliant.",
+                            createdAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 7,
+                            updatedAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            userID = 7
+                        },
+                        new
+                        {
+                            reviewID = 8,
+                            content = "Visually stunning sci-fi epic.",
+                            createdAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 8,
+                            updatedAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            userID = 8
+                        },
+                        new
+                        {
+                            reviewID = 9,
+                            content = "A beautiful dark fantasy.",
+                            createdAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 9,
+                            updatedAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            userID = 9
+                        },
+                        new
+                        {
+                            reviewID = 10,
+                            content = "The greatest fantasy ever made.",
+                            createdAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            movieID = 10,
+                            updatedAt = new DateTime(2026, 4, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            userID = 10
+                        });
                 });
 
             modelBuilder.Entity("movieArchieve.Entities.User", b =>
@@ -263,6 +922,10 @@ namespace movieArchieve.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<string>("role")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<string>("username")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -270,6 +933,98 @@ namespace movieArchieve.Migrations
                     b.HasKey("userID");
 
                     b.ToTable("user");
+
+                    b.HasData(
+                        new
+                        {
+                            userID = 1,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            email = "admin@mail.com",
+                            passwordHash = "hash1",
+                            role = "admin",
+                            username = "admin"
+                        },
+                        new
+                        {
+                            userID = 2,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            email = "bob@mail.com",
+                            passwordHash = "hash2",
+                            role = "user",
+                            username = "bob"
+                        },
+                        new
+                        {
+                            userID = 3,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            email = "charlie@mail.com",
+                            passwordHash = "hash3",
+                            role = "user",
+                            username = "charlie"
+                        },
+                        new
+                        {
+                            userID = 4,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            email = "diana@mail.com",
+                            passwordHash = "hash4",
+                            role = "user",
+                            username = "diana"
+                        },
+                        new
+                        {
+                            userID = 5,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            email = "eve@mail.com",
+                            passwordHash = "hash5",
+                            role = "user",
+                            username = "eve"
+                        },
+                        new
+                        {
+                            userID = 6,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            email = "frank@mail.com",
+                            passwordHash = "hash6",
+                            role = "user",
+                            username = "frank"
+                        },
+                        new
+                        {
+                            userID = 7,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            email = "grace@mail.com",
+                            passwordHash = "hash7",
+                            role = "user",
+                            username = "grace"
+                        },
+                        new
+                        {
+                            userID = 8,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            email = "henry@mail.com",
+                            passwordHash = "hash8",
+                            role = "user",
+                            username = "henry"
+                        },
+                        new
+                        {
+                            userID = 9,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            email = "iris@mail.com",
+                            passwordHash = "hash9",
+                            role = "user",
+                            username = "iris"
+                        },
+                        new
+                        {
+                            userID = 10,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            email = "jack@mail.com",
+                            passwordHash = "hash10",
+                            role = "user",
+                            username = "jack"
+                        });
                 });
 
             modelBuilder.Entity("movieArchieve.Entities.Watchlist", b =>
@@ -295,6 +1050,78 @@ namespace movieArchieve.Migrations
                     b.HasIndex("userID");
 
                     b.ToTable("watchlist");
+
+                    b.HasData(
+                        new
+                        {
+                            watchlistID = 1,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            listName = "My Favorites",
+                            userID = 1
+                        },
+                        new
+                        {
+                            watchlistID = 2,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            listName = "Watch Later",
+                            userID = 2
+                        },
+                        new
+                        {
+                            watchlistID = 3,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            listName = "Top Picks",
+                            userID = 3
+                        },
+                        new
+                        {
+                            watchlistID = 4,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            listName = "Classics",
+                            userID = 4
+                        },
+                        new
+                        {
+                            watchlistID = 5,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            listName = "Action List",
+                            userID = 5
+                        },
+                        new
+                        {
+                            watchlistID = 6,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            listName = "Drama List",
+                            userID = 6
+                        },
+                        new
+                        {
+                            watchlistID = 7,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            listName = "Sci-Fi List",
+                            userID = 7
+                        },
+                        new
+                        {
+                            watchlistID = 8,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            listName = "Fantasy List",
+                            userID = 8
+                        },
+                        new
+                        {
+                            watchlistID = 9,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            listName = "Crime List",
+                            userID = 9
+                        },
+                        new
+                        {
+                            watchlistID = 10,
+                            createdAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            listName = "All Time Best",
+                            userID = 10
+                        });
                 });
 
             modelBuilder.Entity("movieArchieve.Entities.WatchlistMovie", b =>
@@ -310,6 +1137,58 @@ namespace movieArchieve.Migrations
                     b.HasIndex("movieID");
 
                     b.ToTable("watchlistMovie");
+
+                    b.HasData(
+                        new
+                        {
+                            watchlistID = 1,
+                            movieID = 1
+                        },
+                        new
+                        {
+                            watchlistID = 2,
+                            movieID = 2
+                        },
+                        new
+                        {
+                            watchlistID = 3,
+                            movieID = 3
+                        },
+                        new
+                        {
+                            watchlistID = 4,
+                            movieID = 4
+                        },
+                        new
+                        {
+                            watchlistID = 5,
+                            movieID = 5
+                        },
+                        new
+                        {
+                            watchlistID = 6,
+                            movieID = 6
+                        },
+                        new
+                        {
+                            watchlistID = 7,
+                            movieID = 7
+                        },
+                        new
+                        {
+                            watchlistID = 8,
+                            movieID = 8
+                        },
+                        new
+                        {
+                            watchlistID = 9,
+                            movieID = 9
+                        },
+                        new
+                        {
+                            watchlistID = 10,
+                            movieID = 10
+                        });
                 });
 
             modelBuilder.Entity("movieArchieve.Entities.Movie", b =>

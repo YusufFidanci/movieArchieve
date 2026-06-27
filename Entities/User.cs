@@ -15,5 +15,6 @@ namespace movieArchieve.Entities
         [Required]
         public string passwordHash { get; set; }
         public DateTime createdAt { get; set; }
+        public string role { get; set; } = "user";
     }
 }
