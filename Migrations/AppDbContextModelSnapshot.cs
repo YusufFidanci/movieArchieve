@@ -22,7 +22,7 @@ namespace movieArchieve.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
-            modelBuilder.Entity("movieArchieve.Entities.Actors", b =>
+            modelBuilder.Entity("movieArchieve.Entities.Actor", b =>
                 {
                     b.Property<int>("actorID")
                         .ValueGeneratedOnAdd()
@@ -39,10 +39,10 @@ namespace movieArchieve.Migrations
 
                     b.HasKey("actorID");
 
-                    b.ToTable("actors");
+                    b.ToTable("actor");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.Directors", b =>
+            modelBuilder.Entity("movieArchieve.Entities.Director", b =>
                 {
                     b.Property<int>("directorID")
                         .ValueGeneratedOnAdd()
@@ -62,10 +62,10 @@ namespace movieArchieve.Migrations
 
                     b.HasKey("directorID");
 
-                    b.ToTable("directors");
+                    b.ToTable("director");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.Genres", b =>
+            modelBuilder.Entity("movieArchieve.Entities.Genre", b =>
                 {
                     b.Property<int>("genreID")
                         .ValueGeneratedOnAdd()
@@ -82,76 +82,10 @@ namespace movieArchieve.Migrations
 
                     b.HasKey("genreID");
 
-                    b.ToTable("genres");
+                    b.ToTable("genre");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.MovieActors", b =>
-                {
-                    b.Property<int>("movieID")
-                        .HasColumnType("int");
-
-                    b.Property<int>("actorID")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("actors")
-                        .HasColumnType("int");
-
-                    b.Property<string>("charName")
-                        .HasColumnType("longtext");
-
-                    b.Property<int?>("movies")
-                        .HasColumnType("int");
-
-                    b.HasKey("movieID", "actorID");
-
-                    b.HasIndex("actors");
-
-                    b.HasIndex("movies");
-
-                    b.ToTable("movieActors");
-                });
-
-            modelBuilder.Entity("movieArchieve.Entities.MovieGenres", b =>
-                {
-                    b.Property<int>("movieID")
-                        .HasColumnType("int");
-
-                    b.Property<int>("genreID")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("Genre")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("Movie")
-                        .HasColumnType("int");
-
-                    b.HasKey("movieID", "genreID");
-
-                    b.HasIndex("Genre");
-
-                    b.HasIndex("Movie");
-
-                    b.ToTable("movieGenres");
-                });
-
-            modelBuilder.Entity("movieArchieve.Entities.MovieLangs", b =>
-                {
-                    b.Property<int>("languageID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("languageID"));
-
-                    b.Property<string>("langName")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.HasKey("languageID");
-
-                    b.ToTable("movieLangs");
-                });
-
-            modelBuilder.Entity("movieArchieve.Entities.Movies", b =>
+            modelBuilder.Entity("movieArchieve.Entities.Movie", b =>
                 {
                     b.Property<int>("movieID")
                         .ValueGeneratedOnAdd()
@@ -159,10 +93,10 @@ namespace movieArchieve.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("movieID"));
 
-                    b.Property<int?>("movie_director")
+                    b.Property<int?>("directorID")
                         .HasColumnType("int");
 
-                    b.Property<int?>("movie_languages")
+                    b.Property<int?>("languageID")
                         .HasColumnType("int");
 
                     b.Property<string>("overview")
@@ -183,14 +117,72 @@ namespace movieArchieve.Migrations
 
                     b.HasKey("movieID");
 
-                    b.HasIndex("movie_director");
+                    b.HasIndex("directorID");
 
-                    b.HasIndex("movie_languages");
+                    b.HasIndex("languageID");
 
-                    b.ToTable("movies");
+                    b.ToTable("movie");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.Ratings", b =>
+            modelBuilder.Entity("movieArchieve.Entities.MovieActor", b =>
+                {
+                    b.Property<int>("movieID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("actorID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("charName")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("movieID", "actorID");
+
+                    b.HasIndex("actorID");
+
+                    b.ToTable("movieActor");
+                });
+
+            modelBuilder.Entity("movieArchieve.Entities.MovieGenre", b =>
+                {
+                    b.Property<int>("movieID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("genreID")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Genre")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Movie")
+                        .HasColumnType("int");
+
+                    b.HasKey("movieID", "genreID");
+
+                    b.HasIndex("Genre");
+
+                    b.HasIndex("Movie");
+
+                    b.ToTable("movieGenre");
+                });
+
+            modelBuilder.Entity("movieArchieve.Entities.MovieLang", b =>
+                {
+                    b.Property<int>("languageID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("languageID"));
+
+                    b.Property<string>("langName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("languageID");
+
+                    b.ToTable("movieLang");
+                });
+
+            modelBuilder.Entity("movieArchieve.Entities.Rating", b =>
                 {
                     b.Property<int>("ratingID")
                         .ValueGeneratedOnAdd()
@@ -198,28 +190,28 @@ namespace movieArchieve.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("ratingID"));
 
-                    b.Property<int>("MovieID")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("UserID")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("createdAt")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<double>("scor")
+                    b.Property<int>("movieID")
+                        .HasColumnType("int");
+
+                    b.Property<double>("score")
                         .HasColumnType("double");
+
+                    b.Property<int>("userID")
+                        .HasColumnType("int");
 
                     b.HasKey("ratingID");
 
-                    b.HasIndex("MovieID");
+                    b.HasIndex("movieID");
 
-                    b.HasIndex("UserID");
+                    b.HasIndex("userID");
 
-                    b.ToTable("ratings");
+                    b.ToTable("rating");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.Reviews", b =>
+            modelBuilder.Entity("movieArchieve.Entities.Review", b =>
                 {
                     b.Property<int>("reviewID")
                         .ValueGeneratedOnAdd()
@@ -234,25 +226,25 @@ namespace movieArchieve.Migrations
                     b.Property<DateTime>("createdAt")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int?>("review_movie")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("review_user")
+                    b.Property<int>("movieID")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("updatedAt")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<int>("userID")
+                        .HasColumnType("int");
+
                     b.HasKey("reviewID");
 
-                    b.HasIndex("review_movie");
+                    b.HasIndex("movieID");
 
-                    b.HasIndex("review_user");
+                    b.HasIndex("userID");
 
-                    b.ToTable("reviews");
+                    b.ToTable("review");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.Users", b =>
+            modelBuilder.Entity("movieArchieve.Entities.User", b =>
                 {
                     b.Property<int>("userID")
                         .ValueGeneratedOnAdd()
@@ -277,10 +269,35 @@ namespace movieArchieve.Migrations
 
                     b.HasKey("userID");
 
-                    b.ToTable("users");
+                    b.ToTable("user");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.WatchlistMovies", b =>
+            modelBuilder.Entity("movieArchieve.Entities.Watchlist", b =>
+                {
+                    b.Property<int>("watchlistID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("watchlistID"));
+
+                    b.Property<DateTime>("createdAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("listName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("userID")
+                        .HasColumnType("int");
+
+                    b.HasKey("watchlistID");
+
+                    b.HasIndex("userID");
+
+                    b.ToTable("watchlist");
+                });
+
+            modelBuilder.Entity("movieArchieve.Entities.WatchlistMovie", b =>
                 {
                     b.Property<int>("watchlistID")
                         .HasColumnType("int");
@@ -292,56 +309,50 @@ namespace movieArchieve.Migrations
 
                     b.HasIndex("movieID");
 
-                    b.ToTable("watchlistMovies");
+                    b.ToTable("watchlistMovie");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.Watchlists", b =>
+            modelBuilder.Entity("movieArchieve.Entities.Movie", b =>
                 {
-                    b.Property<int>("watchlistID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("watchlistID"));
-
-                    b.Property<int?>("User")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("createdAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<string>("listName")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.HasKey("watchlistID");
-
-                    b.HasIndex("User");
-
-                    b.ToTable("watchlists");
-                });
-
-            modelBuilder.Entity("movieArchieve.Entities.MovieActors", b =>
-                {
-                    b.HasOne("movieArchieve.Entities.Actors", "actor")
+                    b.HasOne("movieArchieve.Entities.Director", "Director")
                         .WithMany()
-                        .HasForeignKey("actors");
+                        .HasForeignKey("directorID");
 
-                    b.HasOne("movieArchieve.Entities.Movies", "movie")
+                    b.HasOne("movieArchieve.Entities.MovieLang", "Language")
+                        .WithMany("Movies")
+                        .HasForeignKey("languageID");
+
+                    b.Navigation("Director");
+
+                    b.Navigation("Language");
+                });
+
+            modelBuilder.Entity("movieArchieve.Entities.MovieActor", b =>
+                {
+                    b.HasOne("movieArchieve.Entities.Actor", "actor")
+                        .WithMany()
+                        .HasForeignKey("actorID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("movieArchieve.Entities.Movie", "movie")
                         .WithMany("MovieActors")
-                        .HasForeignKey("movies");
+                        .HasForeignKey("movieID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("actor");
 
                     b.Navigation("movie");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.MovieGenres", b =>
+            modelBuilder.Entity("movieArchieve.Entities.MovieGenre", b =>
                 {
-                    b.HasOne("movieArchieve.Entities.Genres", "genre")
+                    b.HasOne("movieArchieve.Entities.Genre", "genre")
                         .WithMany()
                         .HasForeignKey("Genre");
 
-                    b.HasOne("movieArchieve.Entities.Movies", "movie")
+                    b.HasOne("movieArchieve.Entities.Movie", "movie")
                         .WithMany("MovieGenres")
                         .HasForeignKey("Movie");
 
@@ -350,62 +361,64 @@ namespace movieArchieve.Migrations
                     b.Navigation("movie");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.Movies", b =>
+            modelBuilder.Entity("movieArchieve.Entities.Rating", b =>
                 {
-                    b.HasOne("movieArchieve.Entities.Directors", "Director")
-                        .WithMany()
-                        .HasForeignKey("movie_director");
-
-                    b.HasOne("movieArchieve.Entities.MovieLangs", "Language")
-                        .WithMany("Movies")
-                        .HasForeignKey("movie_languages");
-
-                    b.Navigation("Director");
-
-                    b.Navigation("Language");
-                });
-
-            modelBuilder.Entity("movieArchieve.Entities.Ratings", b =>
-                {
-                    b.HasOne("movieArchieve.Entities.Movies", "movie")
+                    b.HasOne("movieArchieve.Entities.Movie", "movie")
                         .WithMany("Ratings")
-                        .HasForeignKey("MovieID")
+                        .HasForeignKey("movieID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("movieArchieve.Entities.Users", "user")
+                    b.HasOne("movieArchieve.Entities.User", "user")
                         .WithMany()
-                        .HasForeignKey("UserID");
+                        .HasForeignKey("userID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("movie");
 
                     b.Navigation("user");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.Reviews", b =>
+            modelBuilder.Entity("movieArchieve.Entities.Review", b =>
                 {
-                    b.HasOne("movieArchieve.Entities.Movies", "movie")
+                    b.HasOne("movieArchieve.Entities.Movie", "movie")
                         .WithMany("Reviews")
-                        .HasForeignKey("review_movie");
+                        .HasForeignKey("movieID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.HasOne("movieArchieve.Entities.Users", "user")
+                    b.HasOne("movieArchieve.Entities.User", "user")
                         .WithMany()
-                        .HasForeignKey("review_user");
+                        .HasForeignKey("userID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("movie");
 
                     b.Navigation("user");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.WatchlistMovies", b =>
+            modelBuilder.Entity("movieArchieve.Entities.Watchlist", b =>
                 {
-                    b.HasOne("movieArchieve.Entities.Movies", "movie")
+                    b.HasOne("movieArchieve.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("userID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("movieArchieve.Entities.WatchlistMovie", b =>
+                {
+                    b.HasOne("movieArchieve.Entities.Movie", "movie")
                         .WithMany("WatchlistMovies")
                         .HasForeignKey("movieID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("movieArchieve.Entities.Watchlists", "watchlist")
+                    b.HasOne("movieArchieve.Entities.Watchlist", "watchlist")
                         .WithMany()
                         .HasForeignKey("watchlistID")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -416,21 +429,7 @@ namespace movieArchieve.Migrations
                     b.Navigation("watchlist");
                 });
 
-            modelBuilder.Entity("movieArchieve.Entities.Watchlists", b =>
-                {
-                    b.HasOne("movieArchieve.Entities.Users", "userID")
-                        .WithMany()
-                        .HasForeignKey("User");
-
-                    b.Navigation("userID");
-                });
-
-            modelBuilder.Entity("movieArchieve.Entities.MovieLangs", b =>
-                {
-                    b.Navigation("Movies");
-                });
-
-            modelBuilder.Entity("movieArchieve.Entities.Movies", b =>
+            modelBuilder.Entity("movieArchieve.Entities.Movie", b =>
                 {
                     b.Navigation("MovieActors");
 
@@ -441,6 +440,11 @@ namespace movieArchieve.Migrations
                     b.Navigation("Reviews");
 
                     b.Navigation("WatchlistMovies");
+                });
+
+            modelBuilder.Entity("movieArchieve.Entities.MovieLang", b =>
+                {
+                    b.Navigation("Movies");
                 });
 #pragma warning restore 612, 618
         }
