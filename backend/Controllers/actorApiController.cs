@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using movieArchieve.Data;
+using movieArchieve.Entities;
 
 namespace movieArchieve.Controllers
 {
@@ -17,7 +18,7 @@ namespace movieArchieve.Controllers
         public IActionResult getAll()
         {
             var actor = _context.actor.ToList();
-            return Ok(actor);    
+            return Ok(actor);
         }
 
         [HttpGet("{id}")]
@@ -29,6 +30,45 @@ namespace movieArchieve.Controllers
                 return NotFound();
             }
             return Ok(actor);
+        }
+
+        [HttpPost]
+        public IActionResult create([FromBody] Actor actor)
+        {
+            _context.actor.Add(actor);
+            _context.SaveChanges();
+            return Ok(actor);
+        }
+
+        [HttpPut("{id}")]
+        public IActionResult update(int id, [FromBody] Actor updatedActor)
+        {
+            var actor = _context.actor.Find(id);
+            if (actor == null)
+            {
+                return NotFound();
+            }
+
+            actor.fullName = updatedActor.fullName;
+            actor.age = updatedActor.age;
+            actor.posterUrl = updatedActor.posterUrl;
+
+            _context.SaveChanges();
+            return Ok(actor);
+        }
+
+        [HttpDelete("{id}")]
+        public IActionResult delete(int id)
+        {
+            var actor = _context.actor.Find(id);
+            if (actor == null)
+            {
+                return NotFound();
+            }
+
+            _context.actor.Remove(actor);
+            _context.SaveChanges();
+            return Ok();
         }
     }
 }

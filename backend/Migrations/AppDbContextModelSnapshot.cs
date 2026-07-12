@@ -37,6 +37,9 @@ namespace movieArchieve.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<string>("posterUrl")
+                        .HasColumnType("longtext");
+
                     b.HasKey("actorID");
 
                     b.ToTable("actor");
@@ -117,6 +120,9 @@ namespace movieArchieve.Migrations
 
                     b.Property<string>("fullName")
                         .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("posterUrl")
                         .HasColumnType("longtext");
 
                     b.Property<double>("rating")

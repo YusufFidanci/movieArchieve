@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import MovieCard from "../Components/MovieCard";
+import PersonCard from "../Components/PersonCard";
 function HomePage({dark}) {
 
     const [movies, setMovies] = useState([])
@@ -39,32 +40,27 @@ const styles = {
   listInfo: { flex: 1 },
   listTitle: { fontSize: "14px", fontWeight: "500", color: "var(--color-text-primary)" },
   listSub: { fontSize: "12px", color: "var(--color-text-secondary)", marginTop: "2px" },
-  listRating: { fontSize: "13px", color: "var(--color-text-secondary)" }
+  listRating: { fontSize: "13px", color: "var(--color-text-secondary)" },
+  featuredGridPeople: {display: "grid",gridTemplateColumns: "repeat(auto-fit, minmax(140px, 160px))",gap: "16px",marginBottom: "2.5rem",}
 }
 
 
 
 return (
     <div style={styles.main}>
-      <p style={styles.sectionTitle}>Featured Actors</p>
-      <div style={styles.featuredGrid}>
-        {actors.slice(0, 4).map(a => (
-          <Link key={a.actorID} style={styles.card}>
-            <div style={styles.cardTitle}>{a.fullName}</div>
-            <div style={styles.cardOverview}>Age: {a.age}</div>
-          </Link>
-        ))}
-      </div>
-      
-      <p style={styles.sectionTitle}>Featured Directors</p>
-      <div style={styles.featuredGrid}>
-        {directors.slice(0,4).map(d => (
-          <Link key={d.directorID} style={styles.card}>
-            <div style={styles.cardTitle}>{d.fullName}</div>
-            <div style={styles.cardOverview}>Age: {d.age}</div>
-          </Link>
-        ))}
-      </div>
+        <p style={styles.sectionTitle}>Featured Actors</p>
+        <div style={styles.featuredGridPeople}>
+            {actors.map((a) => (
+                <PersonCard person={a} type="actor" dark={dark} />
+            ))}
+        </div>
+
+        <p style={styles.sectionTitle}>Featured Directors</p>
+        <div style={styles.featuredGridPeople}>
+            {directors.map((d) => (
+                <PersonCard person={d} type="director" dark={dark} />
+            ))}
+        </div>
 
         <p style={styles.sectionTitle}>Featured Movies</p>
         <div style={styles.featuredGrid}>

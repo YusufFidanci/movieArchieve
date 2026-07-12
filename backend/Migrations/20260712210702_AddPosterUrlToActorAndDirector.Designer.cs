@@ -3,6 +3,7 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using movieArchieve.Data;
 
@@ -11,9 +12,11 @@ using movieArchieve.Data;
 namespace movieArchieve.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    partial class AppDbContextModelSnapshot : ModelSnapshot
+    [Migration("20260712210702_AddPosterUrlToActorAndDirector")]
+    partial class AddPosterUrlToActorAndDirector
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -35,6 +38,9 @@ namespace movieArchieve.Migrations
 
                     b.Property<string>("fullName")
                         .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("posterUrl")
                         .HasColumnType("longtext");
 
                     b.HasKey("actorID");
@@ -117,6 +123,9 @@ namespace movieArchieve.Migrations
 
                     b.Property<string>("fullName")
                         .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("posterUrl")
                         .HasColumnType("longtext");
 
                     b.Property<double>("rating")

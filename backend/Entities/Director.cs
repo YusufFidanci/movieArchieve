@@ -16,6 +16,8 @@ namespace movieArchieve.Entities
 
         public double rating { get; set; }
 
+        public string? posterUrl { get; set; }
+
 
     }
 }
