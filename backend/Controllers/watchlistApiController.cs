@@ -1,15 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using movieArchieve.Data;
 
-namespace movieArchieve.Controllers.Api
+namespace movieArchieve.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
 
-    public class reviewApiController : Controller
+    public class watchlistApiController : Controller
     {
         private readonly AppDbContext _context;
-        public reviewApiController(AppDbContext context)
+        public watchlistApiController(AppDbContext context)
         {
             _context = context;
         }
@@ -17,19 +17,19 @@ namespace movieArchieve.Controllers.Api
         [HttpGet]
         public IActionResult getAll()
         {
-            var reviews = _context.review.ToList();
-            return Ok(reviews);
+            var watchlists = _context.watchlist.ToList();
+            return Ok(watchlists);
         }
 
         [HttpGet("{id}")]
         public IActionResult getById(int id)
         {
-            var review = _context.review.Find(id);
-            if (review == null)
+            var watchlist = _context.watchlist.Find(id);
+            if (watchlist == null)
             {
                 return NotFound();
             }
-            return Ok(review);
+            return Ok(watchlist);
         }
     }
 }

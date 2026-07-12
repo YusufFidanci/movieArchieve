@@ -1,16 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using movieArchieve.Data;
 
-
-namespace movieArchieve.Controllers.Api
+namespace movieArchieve.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-
-    public class ratingApiController : Controller
+    public class actorApiController : Controller
     {
         private readonly AppDbContext _context;
-        public ratingApiController(AppDbContext context)
+        public actorApiController(AppDbContext context)
         {
             _context = context;
         }
@@ -18,19 +16,19 @@ namespace movieArchieve.Controllers.Api
         [HttpGet]
         public IActionResult getAll()
         {
-            var ratings = _context.rating.ToList();
-            return Ok(ratings);
+            var actor = _context.actor.ToList();
+            return Ok(actor);    
         }
 
         [HttpGet("{id}")]
         public IActionResult getById(int id)
         {
-            var rating = _context.rating.Find(id);
-            if (rating == null)
+            var actor = _context.actor.Find(id);
+            if (actor == null)
             {
                 return NotFound();
             }
-            return Ok(rating);
+            return Ok(actor);
         }
     }
 }

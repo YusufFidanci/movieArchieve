@@ -1,35 +1,35 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using movieArchieve.Data;
 
-namespace movieArchieve.Controllers.Api
+namespace movieArchieve.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class movieLangApiController : Controller
+
+
+    public class genreApiController : Controller
     {
         private readonly AppDbContext _context;
-
-        public movieLangApiController(AppDbContext context)
+        public genreApiController(AppDbContext context)
         {
             _context = context;
         }
-
         [HttpGet]
         public IActionResult getAll()
         {
-            var movieLangs = _context.movieLang.ToList();
-            return Ok(movieLangs);
+            var genres = _context.genre.ToList();
+            return Ok(genres);
         }
 
         [HttpGet("{id}")]
         public IActionResult getById(int id)
         {
-            var movieLang = _context.movieLang.Find(id);
-            if (movieLang == null)
+            var genre = _context.genre.Find(id);
+            if (genre == null)
             {
                 return NotFound();
             }
-            return Ok(movieLang);
+            return Ok(genre);
         }
     }
 }

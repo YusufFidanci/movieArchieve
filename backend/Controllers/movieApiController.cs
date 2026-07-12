@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using movieArchieve.Data;
-namespace movieArchieve.Controllers.Api
+namespace movieArchieve.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
