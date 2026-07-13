@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using movieArchieve.Data;
+using movieArchieve.Entities;
 namespace movieArchieve.Controllers
 {
     [Route("api/[controller]")]
@@ -18,6 +20,16 @@ namespace movieArchieve.Controllers
             var users = _context.user.ToList();
             return Ok(users);
         }
+
+
+        [HttpPost]
+        public IActionResult create([FromBody] User user)
+        {
+            _context.user.Add(user);
+            _context.SaveChanges();
+            return Ok(user);
+        }
+
 
         [HttpGet("{id}")]
         public IActionResult getById(int id)
@@ -40,6 +52,23 @@ namespace movieArchieve.Controllers
             _context.user.Remove(user);
             _context.SaveChanges();
             return NoContent();
+        }
+
+        [HttpPut("{id}")]
+        public IActionResult update(int id, [FromBody] User updatedUser)
+        {
+            var user = _context.user.Find(id);
+            if (user == null)
+            {
+                return NotFound();
+            }
+
+            user.username = updatedUser.username;
+            user.email = updatedUser.email;
+            user.passwordHash = updatedUser.passwordHash;
+
+            _context.SaveChanges();
+            return Ok(user);
         }
 
         [HttpPut("{id}/role")]

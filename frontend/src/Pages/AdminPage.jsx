@@ -16,6 +16,13 @@ function AdminPage({ dark }) {
         trailerUrl: "",
         posterUrl: ""
     });
+    const [stats, setStats] = useState(null);
+    const [users, setUsers] = useState([]);
+    const [userForm, setUserForm] = useState({
+        username: "",
+        email: "",
+        passwordHash: ""
+    });
 
     useEffect(() => {
         const stored = localStorage.getItem("user");
@@ -28,6 +35,66 @@ function AdminPage({ dark }) {
             navigate("/");
         }
     }, [navigate]);
+
+
+    useEffect(() => {
+        if (tab === "stats") loadStats();
+    }, [tab]);
+
+    function loadStats() {
+        fetch("http://localhost:8080/api/statsApi")
+            .then(res => res.json())
+            .then(data => setStats(data))
+            .catch(err => console.log(err));
+    }
+
+    useEffect(() => {
+        if (tab === "users") loadUsers();
+    }, [tab]);
+
+    function loadUsers() {
+        fetch("http://localhost:8080/api/userApi")
+            .then(res => res.json())
+            .then(data => setUsers(data))
+            .catch (err => console.log(err));
+    }
+
+
+    function addUser() {
+        fetch("http://localhost:8080/api/userApi", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                username: userForm.username,
+                email: userForm.email,
+                passwordHash: userForm.passwordHash
+            })
+        })
+            .then(res => res.json())
+            .then(() => {
+                setUserForm({ username: "", email: "", passwordHash: "" });
+                loadUsers();
+            })
+            .catch(err => console.log(err));
+    }
+
+    function deleteUser(id) {
+        fetch("http://localhost:8080/api/userApi/" + id, { method: "DELETE" })
+            .then(() => loadUsers())
+            .catch(err => console.log(err));
+    }
+
+    function toggleRole(u) {
+        const newRole = u.role === "admin" ? "user" : "admin";
+        fetch(`http://localhost:8080/api/userApi/${u.userID}/role`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ role: newRole })
+        })
+            .then(res => res.json())
+            .then(() => loadUsers())
+            .catch(err => console.log(err));
+    }
 
     useEffect(() => {
         if (tab === "movies") loadMovies();
@@ -42,6 +109,9 @@ function AdminPage({ dark }) {
 
     function handleChange(e) {
         setForm({ ...form, [e.target.name]: e.target.value });
+    }
+    function handleUserFormChange(e) {
+        setUserForm({ ...userForm, [e.target.name]: e.target.value });
     }
 
     function addMovie() {
@@ -73,6 +143,10 @@ function AdminPage({ dark }) {
             .then(() => loadMovies())
             .catch(err => console.log(err));
     }
+
+
+    
+
 
     const stored = localStorage.getItem("user");
     const user = stored ? JSON.parse(stored) : null;
@@ -133,6 +207,33 @@ function AdminPage({ dark }) {
             color: "#e5484d",
             border: "1px solid #e5484d",
             borderRadius: "6px"
+        },
+        roleBtn: {
+            padding: "0.25rem 0.75rem",
+            fontSize: "13px",
+            cursor: "pointer",
+            background: "transparent",
+            color: dark ? "#5b9dd9" : "#1a6fb0",
+            border: dark ? "1px solid #5b9dd9" : "1px solid #1a6fb0",
+            borderRadius: "6px",
+            marginRight: "0.5rem"
+        },
+        statCard: {
+            padding: "1.25rem",
+            borderRadius: "8px",
+            background: dark ? "#1c1c1e" : "#fff",
+            border: dark ? "1px solid #333" : "1px solid #ddd",
+            textAlign: "center"
+        },
+        statNumber: {
+            fontSize: "28px",
+            fontWeight: "700",
+            color: dark ? "#f5f5f5" : "#1c1c1e"
+        },
+        statLabel: {
+            fontSize: "13px",
+            color: "#888",
+            marginTop: "4px"
         }
     };
 
@@ -148,11 +249,50 @@ function AdminPage({ dark }) {
             </div>
 
             {tab === "stats" && (
-                <p style={styles.text}>Statistics tab coming soon.</p>
+                stats ? (
+                    <div style={styles.statsGrid}>
+                        <div style={styles.statCard}>
+                            <div style={styles.statNumber}>{stats.movieCount}</div>
+                            <div style={styles.statLabel}>Movies</div>
+                        </div>
+                        <div style={styles.statCard}>
+                            <div style={styles.statNumber}>{stats.userCount}</div>
+                            <div style={styles.statLabel}>Users</div>
+                        </div>
+                        <div style={styles.statCard}>
+                            <div style={styles.statNumber}>{stats.actorCount}</div>
+                            <div style={styles.statLabel}>Actors</div>
+                        </div>
+                        <div style={styles.statCard}>
+                            <div style={styles.statNumber}>{stats.directorCount}</div>
+                            <div style={styles.statLabel}>Directors</div>
+                        </div>
+                    </div>
+                ) : (
+                    <p style={styles.text}>Loading statistics...</p>
+                )
             )}
 
             {tab === "users" && (
-                <p style={styles.text}>User management tab coming soon.</p>
+                <div>
+                    <input style={styles.input} name="username" placeholder="Username" value={userForm.username} onChange={handleUserFormChange} />
+                    <input style={styles.input} name="email" placeholder="Email" value={userForm.email} onChange={handleUserFormChange} />
+                    <input style={styles.input} name="passwordHash" placeholder="Password" value={userForm.passwordHash} onChange={handleUserFormChange} />
+
+                    <button style={styles.addBtn} onClick={addUser}>Add User</button>
+
+                    {users.map(u => (
+                        <div key={u.userID} style={styles.row}>
+                            <span>{u.userID} — {u.username} ({u.role})</span>
+                            <div>
+                                <button style={styles.roleBtn} onClick={() => toggleRole(u)}>
+                                    {u.role === "admin" ? "Make User" : "Make Admin"}
+                                </button>
+                                <button style={styles.delBtn} onClick={() => deleteUser(u.userID)}>Delete</button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
             )}
 
             {tab === "movies" && (
